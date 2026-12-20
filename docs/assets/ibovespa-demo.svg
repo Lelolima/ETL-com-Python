@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="500" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+  <title id="title">Painel Ibovespa: dados fictícios e continuidade sem inventar leituras</title>
+  <desc id="desc">Amostras de 100.000 e 102.000 pontos produzem média de 101.000. Uma resposta vazia mantém os 102.000 e a variação de mais dois por cento como dados desatualizados. Volume zero informado é válido.</desc>
+  <style>
+    .label{font:600 15px system-ui,sans-serif;letter-spacing:1.5px}
+    .heading{font:700 39px system-ui,sans-serif}
+    .body{font:400 19px system-ui,sans-serif}
+    .number{font:700 39px system-ui,sans-serif;letter-spacing:-1px}
+    .small{font:400 16px system-ui,sans-serif}
+    .focus{fill:none;stroke:#38bdf8;stroke-width:2;opacity:0}
+    a:hover .focus,a:focus .focus{opacity:1}
+    .stage:target .focus{opacity:1;stroke-width:3}
+    .signal{animation:signal 4s ease-in-out infinite}
+    @keyframes signal{0%,100%{opacity:.5}50%{opacity:1}}
+    @media (prefers-reduced-motion:reduce){.signal{animation:none}}
+  </style>
+  <rect width="1120" height="500" rx="30" fill="#091426"/>
+  <path d="M0 148H1120M0 409H1120" stroke="#25354d"/>
+  <text x="44" y="50" class="label" fill="#7dd3fc">ETL COM PYTHON  /  DEMONSTRAÇÃO OFFLINE</text>
+  <text x="44" y="106" class="heading" fill="#f8fafc">O painel não inventa a terceira leitura.</text>
+  <circle class="signal" cx="1025" cy="54" r="8" fill="#5eead4"/>
+  <path d="M359 275h40m-13-10 12 10-12 10M719 275h40m-13-10 12 10-12 10" fill="none" stroke="#475569" stroke-width="3"/>
+  <a href="#primeira" aria-label="Realçar a primeira leitura">
+    <g id="primeira" class="stage">
+      <rect x="44" y="184" width="314" height="185" rx="18" fill="#10223a" stroke="#294465"/>
+      <rect class="focus" x="44" y="184" width="314" height="185" rx="18"/>
+      <text x="66" y="218" class="label" fill="#7dd3fc">01  /  LEITURA VÁLIDA</text>
+      <text x="66" y="277" class="number" fill="#f8fafc">100.000</text>
+      <text x="66" y="321" class="small" fill="#c6d7eb">Volume informado: 0</text>
+      <text x="66" y="345" class="small" fill="#5eead4">Zero é aceito.</text>
+    </g>
+  </a>
+  <a href="#segunda" aria-label="Realçar a segunda leitura">
+    <g id="segunda" class="stage">
+      <rect x="403" y="184" width="314" height="185" rx="18" fill="#10223a" stroke="#294465"/>
+      <rect class="focus" x="403" y="184" width="314" height="185" rx="18"/>
+      <text x="425" y="218" class="label" fill="#7dd3fc">02  /  LEITURA VÁLIDA</text>
+      <text x="425" y="277" class="number" fill="#f8fafc">102.000</text>
+      <text x="425" y="321" class="small" fill="#c6d7eb">Variação observada: +2%</text>
+      <text x="425" y="345" class="small" fill="#5eead4">Média válida: 101.000</text>
+    </g>
+  </a>
+  <a href="#ausente" aria-label="Realçar a resposta ausente">
+    <g id="ausente" class="stage">
+      <rect x="762" y="184" width="314" height="185" rx="18" fill="#23203b" stroke="#665175"/>
+      <rect class="focus" x="762" y="184" width="314" height="185" rx="18"/>
+      <text x="784" y="218" class="label" fill="#fcd34d">03  /  RESPOSTA VAZIA</text>
+      <text x="784" y="277" class="number" fill="#f8fafc">102.000</text>
+      <text x="784" y="321" class="small" fill="#c6d7eb">Último valor, não uma nova leitura</text>
+      <text x="784" y="345" class="small" fill="#fcd34d">Desatualizado · média não muda</text>
+    </g>
+  </a>
+  <text x="44" y="459" class="body" fill="#c6d7eb">Abra o SVG no navegador para selecionar uma etapa; execute a demo para ver o painel interativo.</text>
+</svg>

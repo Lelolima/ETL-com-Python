@@ -11,7 +11,7 @@ def create_main_chart(data: pd.DataFrame) -> dcc.Graph:
         figure={
             'data': [
                 go.Scatter(
-                    x=data['timestamp'],
+                    x=data['observed_at'],
                     y=data['index_value'],
                     name='Ibovespa',
                     mode='lines+markers',
@@ -22,7 +22,7 @@ def create_main_chart(data: pd.DataFrame) -> dcc.Graph:
                 title='Ibovespa Index Value',
                 template='plotly_white',
                 height=600,
-                xaxis={'title': 'Time'},
+                xaxis={'title': 'Observed at (UTC)'},
                 yaxis={'title': 'Index Value'}
             )
         }
@@ -35,7 +35,7 @@ def create_volume_chart(data: pd.DataFrame) -> dcc.Graph:
         figure={
             'data': [
                 go.Bar(
-                    x=data['timestamp'],
+                    x=data['observed_at'],
                     y=data['volume'],
                     name='Volume'
                 )
@@ -43,7 +43,7 @@ def create_volume_chart(data: pd.DataFrame) -> dcc.Graph:
             'layout': go.Layout(
                 title='Trading Volume',
                 height=300,
-                xaxis={'title': 'Time'},
+                xaxis={'title': 'Observed at (UTC)'},
                 yaxis={'title': 'Volume'}
             )
         }

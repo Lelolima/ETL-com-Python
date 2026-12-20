@@ -6,19 +6,19 @@ def calculate_moving_average(data: pd.DataFrame, window: int = 5) -> pd.Series:
     """Calculate moving average of index values"""
     return data['index_value'].rolling(window=window).mean()
 
-def calculate_statistics(data: pd.DataFrame) -> Dict[str, float]:
-    """Calculate key statistics from the data"""
+def calculate_statistics(data: pd.DataFrame) -> Dict[str, float | None]:
+    """Calculate statistics only for numeric observations; no data is not zero."""
+    keys = ("daily_change", "avg_value", "min_value", "max_value")
     if data.empty:
-        return {
-            'daily_change': 0,
-            'avg_value': 0,
-            'min_value': 0,
-            'max_value': 0
-        }
-    
-    return {
-        'daily_change': data['variation'].iloc[-1],
-        'avg_value': data['index_value'].mean(),
-        'min_value': data['index_value'].min(),
-        'max_value': data['index_value'].max()
-    }
+        return dict.fromkeys(keys)
+    valid = data.loc[data["index_value"].notna()]
+    values = valid["index_value"]
+    if values.empty:
+        return dict.fromkeys(keys)
+    variation = valid["variation"].iloc[-1]
+    return dict(zip(keys, (
+        None if pd.isna(variation) else float(variation),
+        float(values.mean()),
+        float(values.min()),
+        float(values.max()),
+    )))

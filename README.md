@@ -1,15 +1,35 @@
 # ETL com Python — Dashboard Ibovespa
 
-Dashboard Dash que busca a cotação do Ibovespa, transforma em DataFrame e exibe estatísticas e gráficos com
-atualização periódica. O repositório também traz módulos ETL genéricos (cliente REST com API key, transformador
+Dashboard Dash para demonstrar transformação e apresentação de observações do Ibovespa.
+Por padrão, roda offline com dados fictícios, sem chave ou serviço externo. O repositório também traz módulos ETL genéricos (cliente REST com API key, transformador
 pandas e carregador SQLAlchemy) que **não estão ligados ao dashboard**.
 
 > ⚠️ **Fonte de dados indisponível (verificado em 2026-11-22):** o endpoint
 > `https://www.infomoney.com.br/wp-json/infomoney/v1/cotacoes/ibovespa` (e o de bitcoin) responde **HTTP 404**.
-> O dashboard abre, mas mostra "Error loading data". Trocar a fonte é decisão do dono do projeto.
+> A consulta HTTP é opcional; a disponibilidade atual não foi verificada. Se não houver
+> uma nova observação válida, o painel não inventa valor nem apresenta dados antigos como atuais.
 
 Até 2026-11-22 o código estava só dentro de um `.zip` gerado pelo Bolt; ele foi extraído para a árvore do
 repositório (o zip continua disponível no histórico do git).
+
+[![Demonstração fictícia: leituras 100.000 e 102.000, média 101.000 e resposta vazia marcada como desatualizada](docs/assets/ibovespa-demo.svg)](docs/assets/ibovespa-demo.svg)
+
+A visualização explica as três etapas sem scripts. Ao abrir o SVG diretamente
+em um navegador compatível, é possível realçar cada etapa; visualizações
+embutidas podem mostrar apenas a imagem. A interação com o dashboard ocorre
+na demonstração local, sem conexão com o mercado.
+
+<details>
+<summary>Como conferir as três etapas no painel</summary>
+
+1. Inicie com `python -m src.main` e abra [o painel local](http://127.0.0.1:8050).
+2. Passe o cursor sobre o gráfico para inspecionar a hora de observação da
+   amostra. Na segunda atualização, confira a média de 101.000 pontos e a
+   variação mais recente de +2%.
+3. Na terceira atualização, confira **Desatualizado**. A média e o último
+   valor não devem mudar. Reinicie o servidor para repetir.
+
+</details>
 
 ## Estrutura
 
@@ -27,7 +47,7 @@ tests/                          # pytest/unittest
 
 ## Instalação
 
-Python 3.10+ (testado com 3.12).
+Use Python 3.12 para reproduzir a configuração testada.
 
 ```bash
 python -m venv .venv
@@ -42,7 +62,21 @@ pip install -r requirements-dev.txt      # + testes e lint
 python -m src.main
 ```
 
-Abre o servidor em http://127.0.0.1:8050 (atualização a cada 60 s).
+Abre o servidor em http://127.0.0.1:8050. A cada 60 s, a demonstração percorre
+um cenário fictício: 100.000 pontos, 102.000 pontos (+2%) e uma resposta vazia.
+A média das duas observações fica em 101.000, e a resposta vazia não altera os
+indicadores: o painel mantém o último valor e o marca como desatualizado. O
+volume zero da primeira observação é preservado. Reinicie o servidor para
+repetir a sequência.
+
+Para tentar usar a fonte HTTP histórica, execute `python -m src.main --live`.
+O painel distingue horário informado pela fonte de horário de ingestão (ambos
+em UTC). Sem horário da fonte com fuso, a atualidade é desconhecida e a
+observação não entra no eixo temporal. A observação fica desatualizada quando a
+fonte falha, retorna um valor inválido ou passam mais de dois minutos desde o
+horário da fonte. O processo local serializa as consultas e limita a fonte a uma
+tentativa por intervalo de 60 segundos, mesmo se mais de uma aba estiver aberta.
+Leituras e limitação não são compartilhadas entre processos; não é um deploy multiusuário.
 
 ## Variáveis de ambiente
 

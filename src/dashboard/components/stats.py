@@ -2,16 +2,20 @@
 from dash import html
 from typing import Dict
 
-def create_stats_panel(stats: Dict[str, float]) -> html.Div:
+def create_stats_panel(stats: Dict[str, float | None]) -> html.Div:
     """Create statistics panel"""
+    def display(key, suffix=""):
+        value = stats[key]
+        return "—" if value is None else f"{value:.2f}{suffix}"
+
     return html.Div([
         html.Div([
             html.H3('Daily Statistics'),
             html.Div([
-                create_stat_card('Daily Change', f"{stats['daily_change']:.2f}%"),
-                create_stat_card('Average', f"{stats['avg_value']:.2f}"),
-                create_stat_card('Min', f"{stats['min_value']:.2f}"),
-                create_stat_card('Max', f"{stats['max_value']:.2f}")
+                create_stat_card('Daily Change', display("daily_change", "%")),
+                create_stat_card('Average', display("avg_value")),
+                create_stat_card('Min', display("min_value")),
+                create_stat_card('Max', display("max_value"))
             ], style={'display': 'flex', 'justifyContent': 'space-between'})
         ])
     ], className='stats-panel')
