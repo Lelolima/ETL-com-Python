@@ -12,7 +12,7 @@ class BitcoinTransformer:
             df = pd.DataFrame([{
                 'price_usd': raw_data.get('price', 0),
                 'timestamp': datetime.now().isoformat(),
-                'source': 'infomoney'
+                'source': raw_data.get('source', 'unknown')
             }])
             return df
         except Exception as e:

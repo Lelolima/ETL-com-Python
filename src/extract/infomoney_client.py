@@ -1,19 +1,7 @@
-import requests
-from ..config.settings import API_TIMEOUT
-from ..utils.logger import get_logger
+"""Compatibilidade: a API da InfoMoney deixou de existir (HTTP 404). ``InfoMoneyClient`` agora é um
+alias de ``BitcoinClient``, que usa a fonte configurada em BITCOIN_SOURCE."""
+from .bitcoin_client import BitcoinClient
 
-logger = get_logger(__name__)
+InfoMoneyClient = BitcoinClient
 
-class InfoMoneyClient:
-    BASE_URL = "https://www.infomoney.com.br/wp-json/infomoney/v1/cotacoes/bitcoin"
-
-    def fetch_bitcoin_price(self):
-        """Fetch current Bitcoin price from InfoMoney"""
-        try:
-            logger.info("Fetching Bitcoin price from InfoMoney")
-            response = requests.get(self.BASE_URL, timeout=API_TIMEOUT)
-            response.raise_for_status()
-            return response.json()
-        except requests.exceptions.RequestException as e:
-            logger.error(f"Failed to fetch Bitcoin price: {str(e)}")
-            raise
+__all__ = ["InfoMoneyClient"]
