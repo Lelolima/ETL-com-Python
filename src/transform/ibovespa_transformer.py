@@ -13,7 +13,9 @@ class IbovespaTransformer:
                 'index_value': raw_data.get('value', 0),
                 'variation': raw_data.get('variation', 0),
                 'volume': raw_data.get('volume', 0),
-                'timestamp': datetime.now().isoformat()
+                'timestamp': datetime.now().isoformat(),
+                'as_of': raw_data.get('as_of'),
+                'source': raw_data.get('source', 'unknown')
             }])
             return df
         except Exception as e:
